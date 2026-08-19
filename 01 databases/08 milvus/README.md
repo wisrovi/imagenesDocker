@@ -164,12 +164,18 @@ The `docker-compose.yml` file defines the following services:
 
 For production environments, consider deploying Milvus on a Kubernetes cluster for better scalability and resilience. The `kubernetes/` directory is a placeholder for this purpose.
 
-## 6. Author and References
-
 **Author:**
 *   **Name:** WILLIAM R.
-*   **Role:** AI Leader & Solutions Architect at eCaptureDtech
+*   **Role:** AI Leader & Solutions Architect
 *   **Location:** BADAJOZ, EXTREMADURA, SPAIN
+
+## 🛠 Technologies and Libraries Used
+This component utilizes the following core technologies and libraries:
+- **Milvus Standalone (milvusdb/milvus:v2.6.1)**: Core Standalone Vector Database.
+- **etcd (quay.io/coreos/etcd:v3.5.18)**: Metadata storage and service discovery.
+- **MinIO (minio/minio:RELEASE.2024-12-18T13-15-44Z)**: Object storage for data chunks.
+- **Attu (zilliz/attu:v2.6.0)**: Web-based management GUI.
+- **Prometheus & Grafana**: Monitoring and metric visualization.
 
 **References:**
 *   [Milvus Official Documentation](https://milvus.io/docs)
