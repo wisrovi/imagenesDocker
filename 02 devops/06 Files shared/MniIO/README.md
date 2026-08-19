@@ -185,7 +185,13 @@ The MinIO-SSL setup provides a secure deployment of MinIO with SSL/TLS encryptio
      - `fullchain.pem`: Public certificate chain
      - `privkey.pem`: Private key
 
-   The certificate is configured for domain `www.dvc.ecapturedtech.com` with subject alternative name `https://ecapturedtech.com/`. Modify `openssl/nginx/conf/openssl_wisrovi.cnf` if you need different domain details.
+    The certificate is configured for a custom domain. Modify `openssl/nginx/conf/openssl_wisrovi.cnf` if you need different domain details.
+
+## 🛠 Technologies and Libraries Used
+This component utilizes the following core technologies and libraries:
+- **MinIO**: High-performance object storage.
+- **Docker & Docker Compose**: For container orchestration and deployment.
+- **OpenSSL**: For generating self-signed SSL/TLS certificates.
 
 3. **Start the MinIO Server**:
    ```bash
