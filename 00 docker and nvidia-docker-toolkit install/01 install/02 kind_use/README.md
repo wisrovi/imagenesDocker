@@ -1259,7 +1259,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ### Primary Author
 **William R. Rodríguez**
 
-*AI Leader & Solutions Architect at eCaptureDtech*
+*AI Leader & Solutions Architect*
 
 - **LinkedIn**: [wisrovi-rodriguez](https://es.linkedin.com/in/wisrovi-rodriguez)
 - **Mission**: Forge the future of AI by connecting technology with people and business objectives
@@ -1287,6 +1287,14 @@ This project welcomes contributions from the community. See [Contributing](#-con
 - **NVIDIA Developer Community** - GPU computing expertise
 - **Open Source Community** - Inspiration and best practices
 
+## 🛠 Technologies and Libraries Used
+This component utilizes the following core technologies and libraries:
+- **Kubernetes in Docker (Kind)**: For simulating Kubernetes clusters locally.
+- **NVIDIA Container Toolkit / CUDA**: For enabling GPU capabilities inside container environments.
+- **Docker**: Containerization and isolation platform.
+- **ArgoCD**: GitOps continuous delivery tool.
+- **Prometheus & Grafana**: Monitoring, metrics collection, and visualization.
+
 ## 📊 Project Metrics
 
 [![GitHub stars](https://img.shields.io/github/stars/your-org/kind-gpu-cluster?style=social)](https://github.com/your-org/kind-gpu-cluster/stargazers)
@@ -1311,8 +1319,6 @@ This project welcomes contributions from the community. See [Contributing](#-con
 
 ### Professional Services
 For enterprise support, consulting, or custom development:
-- **Email**: contact@ecapturedtech.com
-- **Website**: [eCaptureDtech](https://ecapturedtech.com)
 - **LinkedIn**: [William Rodríguez](https://es.linkedin.com/in/wisrovi-rodriguez)
 
 ## 🚀 Future Roadmap
