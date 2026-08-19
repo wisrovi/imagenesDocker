@@ -282,13 +282,17 @@ Contributions are welcome! Please:
 
 This project is licensed under the MIT License. See the LICENSE file for details.
 
-## Author
-
 **William Rodriguez**  
-AI Leader and Solutions Architect at eCaptureDtech  
+AI Leader and Solutions Architect  
 Location: Badajoz, Extremadura, España  
 GitHub: [wisrovi](https://github.com/wisrovi)  
 LinkedIn: [wisrovi-rodriguez](https://es.linkedin.com/in/wisrovi-rodriguez)
+
+## 🛠 Technologies and Libraries Used
+This project utilizes the following core technologies and libraries:
+- **Ollama**: Lightweight, extensible framework for building and running language models locally.
+- **Open WebUI**: User-friendly web interface for LLMs.
+- **Docker & Docker Compose**: For container orchestration and local deployment.
 
 ---
 
