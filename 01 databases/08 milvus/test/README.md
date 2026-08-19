@@ -5,9 +5,15 @@ This project provides a set of Python scripts to perform common database operati
 ## Author Information
 
 - **Name**: WILLIAM R.
-- **Title**: AI Leader & Solutions Architect at eCaptureDtech
+- **Title**: AI Leader & Solutions Architect
 - **Location**: BADAJOZ, EXTREMADURA, SPAIN
-- **About**: As an AI Leader & Solutions Architect at eCaptureDtech, my mission is to bridge the gap between complex AI capabilities and real-world business challenges. I specialize in designing and implementing scalable, efficient, and innovative AI solutions that drive tangible results.
+- **About**: As an AI Leader & Solutions Architect, my mission is to bridge the gap between complex AI capabilities and real-world business challenges. I specialize in designing and implementing scalable, efficient, and innovative AI solutions that drive tangible results.
+
+## 🛠 Technologies and Libraries Used
+This project utilizes the following core technologies and libraries:
+- **Python**: Programming language.
+- **PyMilvus**: The official Python SDK for Milvus vector database.
+- **Milvus**: Open-source vector database.
 
 ## Project Structure
 
