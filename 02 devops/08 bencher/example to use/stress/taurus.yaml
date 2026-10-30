@@ -1,0 +1,43 @@
+# =============================================================================
+# Taurus Load & Stress Configuration for Example API
+# Uses Locust as the internal execution engine
+# =============================================================================
+
+settings:
+  check-updates: false
+  default-executor: locust
+  artifacts-dir: ./artifacts/reporte_%Y-%m-%d_%H-%M-%S
+
+execution:
+- executor: locust
+  concurrency: 50        # Target concurrent users
+  ramp-up: 10s           # Ramp-up time from 0 to 50 users
+  iterations: 50         # Iterations per simulated user
+  hold-for: 1m           # Maximum safety execution duration
+  scenario: hello-world-stress
+
+scenarios:
+  hello-world-stress:
+    script: locustfile.py
+    env:
+      TARGET_HOST: "http://localhost:8080"
+      MIN_WAIT: "0.1"    # Minimum wait interval between requests (seconds)
+      MAX_WAIT: "0.5"    # Maximum wait interval between requests (seconds)
+
+reporting:
+- module: final-stats    # Console statistical summary table and percentiles
+  summary: true
+  percentiles: true
+  failed-labels: true
+- module: console        # Live terminal ASCII HUD
+- module: junit-xml      # Standard JUnit XML report for CI/CD pipelines
+  filename: ./reporte_taurus.xml
+
+services:
+- module: shellexec      # Native Taurus hook for automated post-test publishing
+  post-process:
+  - python3 generate_report.py
+
+passfail:
+  - avg-rt > 2s for 10s, stop as failed      # SLA: Cancel test if average latency > 2s
+  - fail > 10% for 10s, stop as failed       # SLA: Cancel test if failure rate > 10%
