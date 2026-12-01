@@ -61,6 +61,100 @@ Esta separación también permite reducir el tamaño de las imágenes, minimizar
 
 Este proyecto debe concebirse como una **plataforma de protección de propiedad intelectual para microservicios de inteligencia artificial**, no simplemente como un generador de Dockerfiles.
 
+```mermaid
+flowchart TB
+
+    %% 1. SOURCE CODE
+    subgraph SOURCE["1. CÓDIGO FUENTE"]
+        A["Microservicio Python original"]
+        B["Auditoría de código y dependencias"]
+        C["Identificación de modelos y secretos"]
+
+        A --> B --> C
+    end
+
+    %% 2. BUILD ENVIRONMENT
+    subgraph BUILD["2. ENTORNO DE COMPILACIÓN"]
+        D["Código propietario"]
+        E["Compilación nativa con Nuitka"]
+        F["Módulos compilados (.so)"]
+
+        G["Modelos originales"]
+        H["Cifrado AES-256-GCM"]
+        I["Modelos cifrados (.enc)"]
+
+        J["Externalización de secretos"]
+        K["Configuración mediante variables de entorno"]
+
+        D --> E --> F
+        G --> H --> I
+        C --> J --> K
+    end
+
+    %% 3. SECURE CONTAINER
+    subgraph PACKAGE["3. CONSTRUCCIÓN DEL CONTENEDOR SEGURO"]
+        L["Docker Multi-Stage Build"]
+        M["Runtime mínimo<br/>Distroless / CUDA compatible"]
+        N["Microservicio protegido"]
+        O["Usuario Non-Root<br/>Filesystem Read-Only"]
+
+        F --> L
+        I --> L
+        L --> M --> N --> O
+    end
+
+    %% 4. SOFTWARE SUPPLY CHAIN
+    subgraph SUPPLY["4. CADENA DE SUMINISTRO DE SOFTWARE"]
+        P["Generación de SBOM"]
+        Q["Análisis de vulnerabilidades"]
+        R["Firma de imagen con Cosign"]
+        S["Harbor Registry"]
+        T["Image Digest + Signature"]
+
+        N --> P --> Q --> R --> S --> T
+    end
+
+    %% 5. KUBERNETES DEPLOYMENT
+    subgraph K8S["5. DESPLIEGUE EN KUBERNETES"]
+        V["Vault / Secret Manager"]
+        U["External Secrets Operator"]
+        W["Kubernetes Secrets"]
+        X["Deployment"]
+        Y["Network Policy"]
+        Z["Service"]
+
+        V --> U --> W
+        T --> X
+        W --> X
+        X --> Y
+        X --> Z
+    end
+
+    %% 6. SECURE RUNTIME
+    subgraph RUNTIME["6. EJECUCIÓN SEGURA"]
+        AA["Microservicio en ejecución"]
+        AB["Secure Model Loader"]
+        AC["Descifrado AES-256-GCM<br/>en memoria"]
+        AD["Inferencia IA<br/>CPU / NVIDIA GPU"]
+        AE["PostgreSQL / Milvus"]
+
+        X --> AA
+        AA --> AB --> AC --> AD
+        AA --> AE
+    end
+
+    %% STYLES
+    classDef source fill:#e3f2fd,stroke:#1565c0,color:#111
+    classDef build fill:#fff3e0,stroke:#ef6c00,color:#111
+    classDef security fill:#fce4ec,stroke:#c2185b,color:#111
+    classDef runtime fill:#e8f5e9,stroke:#2e7d32,color:#111
+
+    class A,B,C source
+    class D,E,F,G,H,I,J,K,L,M,N,O build
+    class P,Q,R,S,T,U,V,W,X,Y,Z security
+    class AA,AB,AC,AD,AE runtime
+```
+
 Su responsabilidad principal debe ser:
 
 1. Preservar la equivalencia funcional entre el microservicio original y su versión protegida.
