@@ -166,3 +166,5 @@ Su responsabilidad principal debe ser:
 7. Proporcionar evidencias verificables de las medidas de seguridad implementadas.
 
 **Resultado esperado:** disponer de microservicios de IA protegidos, reproducibles, verificables y preparados para su distribución en entornos corporativos mediante Docker, Harbor y Kubernetes.
+
+**Nota de seguridad:** la firma Cosign debe verificarse antes de permitir el despliegue, idealmente mediante una política de admisión de Kubernetes (Kyverno o Sigstore Policy Controller). El cifrado de modelos protege los archivos almacenados, pero no evita por sí solo la inspección de la memoria durante la inferencia.
