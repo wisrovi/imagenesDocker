@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ecomputed/benchmark-hub:latest
+    image: wisrovi/benchmark-hub:latest
     container_name: benchmark_hub
     restart: unless-stopped
     ports:
