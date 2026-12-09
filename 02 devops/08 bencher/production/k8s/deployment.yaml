@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: benchmark-hub
+  namespace: default
+  labels:
+    app: benchmark-hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: benchmark-hub
+  template:
+    metadata:
+      labels:
+        app: benchmark-hub
+    spec:
+      containers:
+      - name: benchmark-hub
+        image: wisrovi/benchmark-hub:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: DATA_DIR
+          value: "/app/data"
+        volumeMounts:
+        - name: storage
+          mountPath: /app/data
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+        readinessProbe:
+          httpGet:
+            path: /api/overview
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /api/overview
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+      volumes:
+      - name: storage
+        persistentVolumeClaim:
+          claimName: benchmark-hub-pvc
