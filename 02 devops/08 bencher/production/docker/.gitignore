@@ -1,0 +1,3 @@
+# Ignore local persistent runtime data in production
+data/
+.env
