@@ -456,4 +456,435 @@ Explica:
 - Instalación.
 - Variables de entorno.
 - Configuración.
-- Ej
+- Ejecución local.
+- Ejecución mediante contenedores.
+- Construcción.
+- Despliegue.
+
+Utiliza los comandos reales del proyecto.
+
+### 14. Pruebas y validación
+
+Documenta:
+
+- Frameworks de testing.
+- Tests existentes.
+- Tipos de pruebas.
+- Procedimientos de ejecución.
+- Resultados verificados.
+- Limitaciones detectadas.
+
+### 15. Limitaciones y consideraciones técnicas
+
+Explica las limitaciones identificadas y los aspectos que requieren atención.
+
+### 16. Conclusiones
+
+Presenta una síntesis profesional del sistema:
+
+- Estado funcional.
+- Arquitectura.
+- Capacidades.
+- Fortalezas.
+- Limitaciones.
+- Valor técnico y funcional.
+
+### 17. Próximos pasos y trabajo futuro
+
+Propón mejoras fundamentadas en el análisis.
+
+Clasifícalas cuando corresponda:
+
+- Corto plazo.
+- Medio plazo.
+- Largo plazo.
+
+Diferencia claramente las mejoras propuestas de las funcionalidades ya implementadas.
+
+### 18. Glosario y anexos
+
+Incluye:
+
+- Terminología.
+- Acrónimos.
+- Rutas.
+- Componentes.
+- Servicios.
+- Endpoints.
+- Diagramas complementarios.
+- Referencias técnicas.
+
+## 5.2. Calidad del Markdown
+
+El documento debe:
+
+- Tener un índice navegable.
+- Utilizar una jerarquía coherente de encabezados.
+- Incluir tablas cuando faciliten la comprensión.
+- Incorporar diagramas Mermaid.
+- Utilizar bloques de código correctamente etiquetados.
+- Evitar párrafos excesivamente largos.
+- Incluir referencias internas.
+- Mantener una terminología consistente.
+- Ser completamente compatible con GitHub.
+
+---
+
+# 6. FASE 3 — INSPECCIÓN VISUAL Y CAPTURA DE MOCKUPS
+
+Esta fase aplica cuando el proyecto dispone de interfaz gráfica.
+
+Utiliza Playwright MCP o Chrome MCP.
+
+## 6.1. Inicio de la aplicación
+
+Inspecciona los archivos de configuración para identificar cómo ejecutar la aplicación.
+
+Por ejemplo:
+
+- `package.json`.
+- Configuración de Vite.
+- Configuración de Next.js.
+- Configuración de React.
+- Docker Compose.
+- Variables de entorno.
+
+Identifica el puerto real.
+
+Si no puedes determinarlo, comprueba los puertos habituales:
+
+- `http://localhost:5173`
+- `http://localhost:3000`
+
+No presupongas que la aplicación utiliza alguno de ellos.
+
+Si requiere autenticación, solicita al usuario un procedimiento de acceso seguro. No solicites credenciales que deban almacenarse en los documentos.
+
+## 6.2. Inspección de rutas
+
+Recorre todas las rutas identificadas durante el análisis.
+
+Para cada ruta:
+
+1. Accede a la pantalla.
+2. Comprueba que carga correctamente.
+3. Inspecciona su estructura.
+4. Identifica los componentes visibles.
+5. Analiza los elementos interactivos.
+6. Prueba las acciones disponibles.
+7. Comprueba los estados de carga.
+8. Comprueba los estados de error.
+9. Identifica validaciones.
+10. Registra las observaciones.
+
+## 6.3. Resoluciones
+
+Realiza capturas con las siguientes dimensiones:
+
+**Escritorio:**
+- 1440 × 900 píxeles.
+
+**Móvil:**
+- 390 × 844 píxeles.
+
+## 6.4. Estados interactivos
+
+Cuando existan, captura:
+
+- Menús desplegados.
+- Navegación lateral.
+- Modales.
+- Formularios.
+- Formularios con datos.
+- Validaciones.
+- Mensajes de error.
+- Mensajes de éxito.
+- Tablas.
+- Filtros.
+- Paginación.
+- Estados de carga.
+- Estados vacíos.
+- Elementos desplegables.
+- Otros estados relevantes.
+
+No generes interacciones artificiales que no existan en la aplicación.
+
+## 6.5. Organización de capturas
+
+Guarda las imágenes en:
+
+- Proyecto: `./docs/screenshots/`
+- Microservicio: `./docs/archify/screenshots/`
+
+Utiliza nombres descriptivos.
+
+Ejemplo:
+
+```text
+screenshots/
+├── dashboard/
+│   ├── desktop.png
+│   ├── mobile.png
+│   └── filters-open.png
+│
+├── login/
+│   ├── desktop.png
+│   ├── mobile.png
+│   └── validation-error.png
+│
+└── users/
+    ├── desktop.png
+    ├── mobile.png
+    ├── create-modal.png
+    └── form-validation.png
+```
+
+Las capturas deben ser:
+
+- Reales.
+- Nítidas.
+- Representativas.
+- Sin elementos de depuración.
+- Sin información sensible.
+- Con contenido visual suficiente para comprender la interfaz.
+
+No sustituyas capturas reales por mockups inventados.
+
+---
+
+# 7. FASE 4 — GENERACIÓN DEL DOCUMENTO PROFESIONAL WORD
+
+Genera:
+
+`Documentacion_y_Mockups_Web.docx`
+
+Utiliza MCP de Word.
+
+El documento debe integrar la información del Markdown y las capturas obtenidas durante la Fase 3.
+
+Debe tener una presentación editorial profesional, moderna, intuitiva y consistente.
+
+## 7.1. Portada
+
+Incluye:
+
+- Nombre del proyecto.
+- Título de la documentación.
+- Descripción breve.
+- Fecha de generación.
+- Versión del documento, si puede determinarse.
+- Identidad visual profesional.
+
+## 7.2. Índice
+
+Genera un índice estructurado utilizando estilos nativos:
+
+- Heading 1.
+- Heading 2.
+- Heading 3.
+
+El índice debe poder actualizarse mediante las funcionalidades de Word.
+
+## 7.3. Contenido
+
+Integra las secciones del documento Markdown.
+
+Adapta la redacción para que resulte profesional y fácil de leer, manteniendo la precisión técnica.
+
+No reduzcas excesivamente el contenido.
+
+## 7.4. Diagramas
+
+Incluye los diagramas arquitectónicos y funcionales.
+
+Deben tener un tamaño legible y estar acompañados de una explicación.
+
+## 7.5. Mockups y documentación visual
+
+Esta es una de las secciones principales del documento.
+
+Para cada pantalla o flujo documentado, inserta las capturas reales correspondientes.
+
+Organiza la información de la siguiente manera:
+
+### Nombre de la pantalla
+
+**Objetivo de la pantalla**
+
+Explica qué función cumple y qué necesidad resuelve.
+
+**Elementos visuales clave**
+
+Describe los principales elementos de la interfaz.
+
+**Paso a paso de interacción**
+
+Explica el recorrido del usuario:
+
+1. Acción inicial.
+2. Interacción.
+3. Procesamiento.
+4. Respuesta del sistema.
+5. Resultado esperado.
+
+**Estados y comportamientos**
+
+Describe los estados relevantes.
+
+**Relación técnica**
+
+Identifica los componentes, servicios y rutas responsables.
+
+Incluye capturas de escritorio y móvil cuando existan.
+
+Las imágenes deben mantener proporciones adecuadas y no deformarse.
+
+## 7.6. Conclusiones y trabajo futuro
+
+Incluye las conclusiones y próximos pasos definidos en el documento maestro.
+
+## 7.7. Glosario y anexos
+
+Incluye un resumen de:
+
+- Rutas.
+- Componentes.
+- Servicios.
+- APIs.
+- Modelos.
+- Dependencias.
+- Diagramas.
+- Referencias.
+
+## 7.8. Diseño editorial
+
+Aplica:
+
+- Tipografía profesional.
+- Paleta de colores sobria y moderna.
+- Jerarquía visual clara.
+- Espaciado consistente.
+- Encabezados y pies de página.
+- Numeración de páginas.
+- Tablas estilizadas.
+- Separación entre capítulos.
+- Imágenes correctamente alineadas.
+- Márgenes adecuados.
+
+Evita páginas saturadas, imágenes pixeladas, tablas cortadas y títulos aislados al final de página.
+
+---
+
+# 8. FASE 5 — VALIDACIÓN Y CONTROL DE CALIDAD
+
+Antes de finalizar, verifica ambos entregables.
+
+## 8.1. Validación técnica
+
+Comprueba:
+
+- Existencia de los archivos.
+- Ubicación correcta.
+- Integridad del Markdown.
+- Sintaxis Mermaid.
+- Enlaces internos.
+- Rutas de imágenes.
+- Correspondencia entre código y documentación.
+- Coherencia entre Markdown y Word.
+
+## 8.2. Validación visual
+
+Comprueba:
+
+- Que el DOCX abre correctamente.
+- Que las imágenes están insertadas.
+- Que las capturas corresponden a las pantallas descritas.
+- Que las imágenes no están deformadas.
+- Que los títulos y tablas están correctamente distribuidos.
+- Que el índice está estructurado.
+- Que no existen páginas vacías innecesarias.
+- Que no hay contenido cortado.
+
+## 8.3. Validación de cobertura
+
+Comprueba que:
+
+- Todas las rutas identificadas están documentadas.
+- Los módulos principales están explicados.
+- Los flujos relevantes están representados.
+- Las APIs e integraciones están documentadas.
+- Los componentes importantes están descritos.
+- Las funcionalidades principales tienen explicación.
+- Las capturas cubren las vistas accesibles.
+
+Si algo no pudo verificarse, indícalo expresamente.
+
+---
+
+# 9. RESULTADO FINAL
+
+Al terminar, proporciona un resumen ejecutivo del trabajo realizado.
+
+Incluye:
+
+### Documentos generados
+
+- Ruta del Markdown.
+- Ruta del Word.
+- Directorio de capturas.
+
+### Cobertura del análisis
+
+Indica:
+
+- Directorios analizados.
+- Módulos identificados.
+- Componentes documentados.
+- Rutas identificadas.
+- APIs encontradas.
+- Diagramas generados.
+- Capturas obtenidas.
+- Flujos documentados.
+
+### Limitaciones
+
+Describe cualquier funcionalidad, ruta, integración o estado que no haya podido analizarse.
+
+### Próximos pasos
+
+Indica oportunidades de mejora detectadas durante el análisis.
+
+### Estado final
+
+Clasifica los entregables:
+
+- COMPLETO.
+- COMPLETO CON LIMITACIONES.
+- INCOMPLETO.
+
+No declares el trabajo completo si faltan entregables obligatorios o existen validaciones pendientes.
+
+---
+
+# 10. CRITERIO FINAL DE CALIDAD
+
+El resultado debe cumplir una premisa:
+
+**Una persona que nunca haya visto el proyecto debe poder comprender qué hace, cómo funciona, cómo está construido, cómo utilizarlo y cómo continuar desarrollándolo utilizando exclusivamente la documentación generada.**
+
+La documentación debe ser suficientemente profunda para servir como referencia técnica y suficientemente clara para facilitar la incorporación de nuevos desarrolladores.
+
+No priorices la cantidad de páginas sobre la calidad de la explicación.
+
+Prioriza:
+
+1. Exactitud técnica.
+2. Cobertura funcional.
+3. Claridad explicativa.
+4. Organización documental.
+5. Trazabilidad arquitectónica.
+6. Calidad visual.
+7. Utilidad práctica.
+8. Consistencia entre entregables.
+
+**Comienza preguntando al usuario si desea documentar un proyecto completo o un microservicio. No inicies ninguna fase hasta recibir su respuesta.**
